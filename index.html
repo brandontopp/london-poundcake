@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPC Experience Explorer</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+
+<div id="card" style="
+  background-color: #1B3A2F;
+  border-radius: 16px;
+  padding: 32px 28px 24px 28px;
+  max-width: 480px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+">
+
+  <div id="content" style="flex: 1; transition: opacity 0.25s ease;">
+
+    <p id="label" style="
+      margin: 0 0 10px 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F5E6C8;
+    ">London Pound Cake</p>
+
+    <p id="headline" style="
+      margin: 0 0 14px 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    ">The Two-Phase Experience</p>
+
+    <p id="body" style="
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #C8DBC5;
+    ">LPC doesn't hit all at once. Tap through to see how it unfolds, and why reviewers describe it so differently.</p>
+
+  </div>
+
+  <div style="margin-top: 28px;">
+
+    <button id="btn" onclick="advance()" style="
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      background-color: #FDF8F0;
+      color: #1B3A2F;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      transition: background-color 0.2s ease;
+    "
+    onmouseover="this.style.backgroundColor='#EDE8DC'"
+    onmouseout="this.style.backgroundColor='#FDF8F0'"
+    >Let&#8217;s go &#8594;</button>
+
+    <div id="cta-area" style="display: none; margin-bottom: 20px;">
+
+      <a href="https://mood.com/product/thca-london-pound-cake-dab-badder"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="
+           display: block;
+           width: 100%;
+           padding: 14px 20px;
+           background-color: #FDF8F0;
+           color: #1B3A2F;
+           border: none;
+           border-radius: 12px;
+           font-size: 15px;
+           font-weight: 700;
+           font-family: inherit;
+           text-decoration: none;
+           text-align: center;
+           margin-bottom: 10px;
+           box-sizing: border-box;
+           transition: background-color 0.2s ease;
+         "
+         onmouseover="this.style.backgroundColor='#EDE8DC'"
+         onmouseout="this.style.backgroundColor='#FDF8F0'"
+      >Shop London Pound Cake &#8599;</a>
+
+      <a href="https://mood.com/shop/product-category/concentrates"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="
+           display: block;
+           width: 100%;
+           padding: 13px 20px;
+           background-color: transparent;
+           color: #ffffff;
+           border: 1.5px solid rgba(255,255,255,0.45);
+           border-radius: 12px;
+           font-size: 15px;
+           font-weight: 700;
+           font-family: inherit;
+           text-decoration: none;
+           text-align: center;
+           margin-bottom: 16px;
+           box-sizing: border-box;
+           transition: border-color 0.2s ease;
+         "
+         onmouseover="this.style.borderColor='rgba(255,255,255,0.85)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,0.45)'"
+      >Explore All Concentrates &#8599;</a>
+
+      <p onclick="restart()" style="
+        text-align: center;
+        color: rgba(255,255,255,0.45);
+        font-size: 13px;
+        cursor: pointer;
+        margin: 0;
+        padding: 4px;
+        transition: color 0.2s ease;
+      "
+      onmouseover="this.style.color='rgba(255,255,255,0.75)'"
+      onmouseout="this.style.color='rgba(255,255,255,0.45)'"
+      >&#8592; Start over</p>
+
+    </div>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 7px;">
+      <span id="dot0" style="display:inline-block;height:8px;width:24px;border-radius:4px;background:rgba(255,255,255,1);transition:width 0.3s ease,border-radius 0.3s ease,background 0.3s ease;"></span>
+      <span id="dot1" style="display:inline-block;height:8px;width:8px;border-radius:50%;background:rgba(255,255,255,0.3);transition:width 0.3s ease,border-radius 0.3s ease,background 0.3s ease;"></span>
+      <span id="dot2" style="display:inline-block;height:8px;width:8px;border-radius:50%;background:rgba(255,255,255,0.3);transition:width 0.3s ease,border-radius 0.3s ease,background 0.3s ease;"></span>
+      <span id="dot3" style="display:inline-block;height:8px;width:8px;border-radius:50%;background:rgba(255,255,255,0.3);transition:width 0.3s ease,border-radius 0.3s ease,background 0.3s ease;"></span>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+var current = 0;
+
+var slides = [
+  {
+    label:      'London Pound Cake',
+    labelColor: '#F5E6C8',
+    headline:   'The Two-Phase Experience',
+    body:       "LPC doesn\u2019t hit all at once. Tap through to see how it unfolds, and why reviewers describe it so differently.",
+    button:     'Let\u2019s go \u2192'
+  },
+  {
+    label:      'Phase One',
+    labelColor: '#F5E6C8',
+    headline:   'The Opening Window',
+    body:       'A cerebral uplift within the first few minutes. Clear-headed, mood-elevated, sativa-forward. D-limonene, LPC\u2019s citrus terpene, drives this early window.',
+    button:     'What happens next \u2192'
+  },
+  {
+    label:      'Phase Two',
+    labelColor: '#A8C5A0',
+    headline:   'The Settle',
+    body:       '30 to 60 minutes in, the initial uplift softens. Physical relaxation builds and a warm body calm takes over. How far it goes depends on how much you use.',
+    button:     'The takeaway \u2192'
+  },
+  {
+    label:      'The Takeaway',
+    labelColor: '#ffffff',
+    headline:   'Same strain. Different experience.',
+    body:       'Every \u201Call-day\u201D review and every \u201Ccouch-lock\u201D review came from the same cannabis. The difference is the amount. Start where you can stay.',
+    button:     ''
+  }
+];
+
+function updateDots() {
+  for (var i = 0; i < slides.length; i++) {
+    var dot = document.getElementById('dot' + i);
+    if (i === current) {
+      dot.style.width        = '24px';
+      dot.style.borderRadius = '4px';
+      dot.style.background   = 'rgba(255,255,255,1)';
+    } else {
+      dot.style.width        = '8px';
+      dot.style.borderRadius = '50%';
+      dot.style.background   = 'rgba(255,255,255,0.3)';
+    }
+  }
+}
+
+function renderSlide() {
+  var s = slides[current];
+  document.getElementById('label').textContent    = s.label;
+  document.getElementById('label').style.color   = s.labelColor;
+  document.getElementById('headline').textContent = s.headline;
+  document.getElementById('body').textContent     = s.body;
+  if (current === slides.length - 1) {
+    document.getElementById('btn').style.display      = 'none';
+    document.getElementById('cta-area').style.display = 'block';
+  } else {
+    document.getElementById('btn').style.display      = 'block';
+    document.getElementById('cta-area').style.display = 'none';
+    document.getElementById('btn').textContent        = s.button;
+  }
+  updateDots();
+}
+
+function advance() {
+  if (current >= slides.length - 1) return;
+  var content = document.getElementById('content');
+  content.style.opacity = '0';
+  setTimeout(function () {
+    current++;
+    renderSlide();
+    content.style.opacity = '1';
+  }, 250);
+}
+
+function restart() {
+  var content = document.getElementById('content');
+  content.style.opacity = '0';
+  setTimeout(function () {
+    current = 0;
+    renderSlide();
+    content.style.opacity = '1';
+  }, 250);
+}
+</script>
+
+</body>
+</html>
